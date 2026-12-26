@@ -14,7 +14,7 @@ export async function onRequestPut({ request, env }) {
     .filter((x) => typeof x === 'string' && /^[a-z0-9-]{1,64}$/.test(x))
     .slice(0, MAX);
 
-  await env.SESSIONS.put(`progress:${s.ghid}`, JSON.stringify(done));
+  await env.SESSIONS.put(`progress:${s.uid}`, JSON.stringify(done));
   return json({ ok: true, count: done.length });
 }
 
@@ -22,6 +22,6 @@ export async function onRequestPut({ request, env }) {
 export async function onRequestDelete({ request, env }) {
   const s = await getSession(request, env);
   if (!s) return json({ error: 'sign in first' }, 401);
-  await env.SESSIONS.delete(`progress:${s.ghid}`);
+  await env.SESSIONS.delete(`progress:${s.uid}`);
   return json({ ok: true });
 }

@@ -1,4 +1,3 @@
-# The roadmap is meant to be found. Nothing here is gated.
+# Everything public is meant to be found.
 User-agent: *
 Allow: /
-Sitemap: https://weteachkubernetes.com/sitemap.xml
