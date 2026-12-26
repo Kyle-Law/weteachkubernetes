@@ -47,6 +47,20 @@ for (const p of people.people) {
   }
 }
 
+const { webinars } = JSON.parse(readFileSync('public/data/webinars.json', 'utf8'));
+for (const w of webinars) {
+  const where = `webinar "${w.title}"`;
+  if (!w.title || !w.host) fail.push(`${where} needs a title and a host`);
+  // Without the Z a browser reads the time in the visitor's own zone, so everyone sees it wrong.
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}Z$/.test(w.start) || Number.isNaN(Date.parse(w.start))) {
+    fail.push(`${where} start must be UTC, like 2027-01-20T12:00Z`);
+  }
+  if (!Number.isInteger(w.minutes) || w.minutes < 1) fail.push(`${where} has bad minutes`);
+  for (const k of ['url', 'recording']) {
+    if (w[k] && !/^https:\/\//.test(w[k])) fail.push(`${where} ${k} must be https`);
+  }
+}
+
 const res = checkpoints.flatMap((c) => c.resources);
 if (fail.length) {
   console.error(`\n${fail.length} problem(s):`);

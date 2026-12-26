@@ -31,11 +31,13 @@ what appears in CKA, CKAD, CKS, KCNA, KCSA and CKNE. Teach the subject, never th
 public/              the roadmap site, deployed to weteachkubernetes.com
   index.html         one page; the data below is inlined at build time
   cks/index.html     the published CKS curriculum mapped onto the roadmap, gaps included
+  cohort/index.html  the CKNE/CKIE study-group waitlist form (posts to /api/waitlist)
   data/roadmap.json  stages, checkpoints, tags, and every resource
   data/contributors.json      contributors; handle plus anything GitHub cannot know
   data/cks-curriculum.json    the CKS mapping, and the source it came from
+  data/webinars.json          webinar schedule and recordings, shown on /cohort/
 blog/                generated article pages, deployed to blog.weteachkubernetes.com
-functions/           Cloudflare Pages Functions: sign-in, progress, contribution API
+functions/           Cloudflare Pages Functions: sign-in, progress, contribution API, cohort waitlist
 lib/                 session handling and a small GitHub App client
 scripts/
   blog_content.py    the prose for every article - edit here, not in blog/
