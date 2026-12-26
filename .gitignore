@@ -8,3 +8,7 @@ __pycache__/
 
 # local design explorations: fictional people and placeholder URLs, not for publication
 mockups/
+.env
+
+# introduced study groups: email addresses, from scripts/match_cohort.py
+.matches.json

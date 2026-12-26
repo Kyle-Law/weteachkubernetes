@@ -178,3 +178,43 @@ first attempt. `npm run tail` is where the error will be.
 - `/api/progress` stores per-account data, which is the first point where you hold data about
   other people. `DELETE /api/progress` already removes it; say so on a short privacy page
   before the first real user signs in.
+
+---
+
+## The cohort waitlist
+
+`public/cohort/` posts to `functions/api/waitlist.js`, which stores one entry per email address
+in the existing `SESSIONS` KV namespace under the `waitlist:` prefix. Nothing new needs to be
+provisioned: deploy as usual. To read the list:
+
+```sh
+npx wrangler kv key list --binding SESSIONS --prefix waitlist: --remote     # names, tracks, dates
+npx wrangler kv key get  --binding SESSIONS "waitlist:someone@example.com" --remote
+```
+
+To remove someone who asks to be taken off: `npx wrangler kv key delete --binding SESSIONS "waitlist:<email>" --remote`.
+
+### Matching people by exam date
+
+People who tick "match me" on the form agree to have their name, email and time zone shared with
+their group. To see suggested groups:
+
+```sh
+export CF_ACCOUNT_ID=... CF_API_TOKEN=...     # token needs Workers KV Storage: Read
+python3 scripts/match_cohort.py               # changes nothing
+python3 scripts/match_cohort.py --save        # after you have emailed the introductions
+```
+
+Groups are up to 5 people within 21 days and 4 time zone hours of each other; `--days`, `--hours`
+and `--size` change that. Saved groups are kept in `.matches.json`, which is gitignored because it
+holds email addresses. If you remove someone from the waitlist, run with `--save` once more so they
+leave that file too.
+
+### Webinars
+
+Add one object to `public/data/webinars.json` and deploy. `start` is always UTC; visitors see it in
+their own time zone. After the session, add `recording` and it moves to the recordings list.
+
+```json
+{ "title": "...", "host": "...", "start": "2027-01-20T12:00Z", "minutes": 60, "url": "https://..." }
+```

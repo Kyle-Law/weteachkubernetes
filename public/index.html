@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>We Teach Kubernetes — a roadmap taught by the people who walked it</title>
-<meta name="description" content="A Kubernetes learning roadmap organised by problem, not by exam
-  syllabus. Every tutorial on it was contributed by someone who had already done the thing.">
+<title>We Teach Kubernetes — free, community-driven Kubernetes learning</title>
+<meta name="description" content="Free, community-driven Kubernetes learning. Right now we are
+  focused on CKNE, with a study group cohort starting January 2027.">
 <link rel="canonical" href="https://weteachkubernetes.com/">
 <meta property="og:title" content="We Teach Kubernetes">
-<meta property="og:description" content="A Kubernetes roadmap taught by the people who walked it.">
+<meta property="og:description" content="Always free. Community driven. Now focused on CKNE.">
 <meta property="og:url" content="https://weteachkubernetes.com/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -34,14 +34,6 @@ body{font-family:var(--sans); color:var(--ink); background:var(--bg); line-heigh
 .wrap{max-width:1280px; margin:0 auto; padding:0 24px}
 a{color:var(--brand)}
 h1,h2,h3{line-height:1.2; margin:0 0 .4em}
-
-/* ---------- concept bar ---------- */
-.cbar{background:#111622; color:#C9D2E0; padding:9px 0; font-size:13px}
-.cbar .wrap{display:flex; gap:14px; align-items:center; flex-wrap:wrap}
-.cbar b{color:#fff; font-weight:600}
-.cbar a{color:#A9B6CA; text-decoration:none}
-.cbar a:hover{color:#fff}
-.cbar a.cur{color:#fff; font-weight:600}
 
 /* ---------- site header: the session lives here, not in a form ---------- */
 .site{border-bottom:1px solid var(--line); background:var(--bg); position:relative; z-index:60}
@@ -99,16 +91,29 @@ h1,h2,h3{line-height:1.2; margin:0 0 .4em}
 .herostats div:first-child{border-left:0}
 .herostats b{display:block; font-family:var(--mono); font-size:26px; color:#fff; letter-spacing:-.01em;
   text-transform:none}
-.ticker{margin-top:30px; font-size:13.5px; color:#8E9AAE; font-family:var(--mono); min-height:1.5em}
-.ticker b{color:var(--hero-muted); font-weight:500}
 .herobtns{margin-top:30px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap}
 .btn{display:inline-block; background:var(--brand); color:#fff; text-decoration:none; font-weight:600;
   padding:11px 20px; border-radius:8px; font-size:15px; border:0; cursor:pointer}
 .btn:hover{background:var(--brand-d)}
 .btn-ghost{background:transparent; color:#fff; border:1px solid rgba(255,255,255,.35)}
 .btn-ghost:hover{background:rgba(255,255,255,.1)}
-.gennote{position:absolute; bottom:8px; right:12px; z-index:3; font-size:10.5px; color:rgba(255,255,255,.4);
-  font-family:var(--mono)}
+
+.pills{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:22px}
+.pills span{font-family:var(--mono); font-size:12px; letter-spacing:.06em; text-transform:uppercase;
+  color:#DCE6F7; border:1px solid rgba(255,255,255,.22); border-radius:99px; padding:5px 12px}
+.pills span.hot{background:var(--hero-accent); border-color:var(--hero-accent); color:var(--hero)}
+.site .nav a.hot{color:var(--brand); font-weight:600}
+
+/* ---------- cohort call-out ---------- */
+.cohort{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:34px; align-items:center}
+@media(max-width:860px){.cohort{grid-template-columns:1fr}}
+.cohort .sechead{margin-bottom:0}
+.cohort .acts{display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:22px}
+.cohort .acts small{color:var(--faint); font-size:13px}
+.feats{display:grid; gap:12px}
+.feat{border:1px solid var(--line); border-radius:11px; padding:14px 16px; background:var(--bg)}
+.feat b{display:block; font-size:15px; margin-bottom:2px}
+.feat span{font-size:13.5px; color:var(--muted)}
 
 /* ---------- sections ---------- */
 section{padding-block:56px}
@@ -351,7 +356,7 @@ footer{border-top:1px solid var(--line); padding-block:30px; color:var(--faint);
 
 <div class="site"><div class="wrap">
   <a class="logo" href="#">we<span class="k">teach</span>kubernetes</a>
-  <nav class="nav"><a href="#path">Roadmap</a><a href="/cks/">CKS</a>
+  <nav class="nav"><a class="hot" href="/cohort/">CKNE cohort</a><a href="#path">Roadmap</a>
     <a href="#contributors">Contributors</a><a href="#contribute">Contribute</a></nav>
   <span class="spacer"></span>
   <div class="sess" id="sess"></div>
@@ -369,21 +374,44 @@ footer{border-top:1px solid var(--line); padding-block:30px; color:var(--faint);
   <div class="scrim"></div>
   <div class="inner"><div class="wrap">
     <h1>We Teach <span class="k">Kubernetes</span></h1>
-    <p class="tag">A Kubernetes roadmap organised by problem rather than by exam syllabus.
-    Click any checkpoint to see what is inside it.</p>
+    <div class="pills"><span>Always free</span><span>Community driven</span>
+      <span class="hot">Now: CKNE</span></div>
+    <p class="tag">Kubernetes, taught by the people who have done it. Right now we are
+    studying for CKNE together.</p>
     <div class="herostats">
       <div><b id="s-people">—</b>contributors</div>
       <div><b id="s-res">—</b>resources</div>
       <div><b id="s-cp">—</b>checkpoints</div>
       <div><b id="s-hrs">—</b>hours of path</div>
     </div>
-    <div class="ticker" id="ticker"></div>
     <div class="herobtns">
-      <a class="btn" href="#path">Build my path</a>
-      <a class="btn btn-ghost" href="#contribute">Add your tutorial</a>
+      <a class="btn" href="/cohort/">Join the CKNE cohort waitlist</a>
+      <a class="btn btn-ghost" href="#path">Explore the roadmap</a>
     </div>
   </div></div>
 </div>
+
+<section id="cohort"><div class="wrap cohort">
+  <div class="sechead">
+    <div class="eyebrow">Cohort 1 · starts January 2027</div>
+    <h2>Study for CKNE with us, for free</h2>
+    <p>We are starting a free study group run by the community for the Certified Kubernetes Network
+    Engineer exam, and CKIE will follow. Each week has one topic, a hands-on lab and a live session
+    where you can work through it with other people.</p>
+    <div class="acts">
+      <a class="pbtn" href="/cohort/">Join the waitlist</a>
+      <small>It costs nothing, and we only email you about the cohort.</small>
+    </div>
+  </div>
+  <div class="feats">
+    <div class="feat"><b>Weekly topics</b><span>One networking topic a week, in a sensible order,
+      with reading taken from the roadmap below.</span></div>
+    <div class="feat"><b>Hands-on labs</b><span>Break something on a real cluster and then fix it.
+      You learn more from that than from reading about it.</span></div>
+    <div class="feat"><b>Live sessions</b><span>Work through the week's lab together and ask
+      the questions you got stuck on.</span></div>
+  </div>
+</div></section>
 
 <div class="filterbar" id="path"><div class="wrap">
   <div class="frow" id="chips"></div>
@@ -402,104 +430,45 @@ footer{border-top:1px solid var(--line); padding-block:30px; color:var(--faint);
 
 <section class="alt" id="contributors"><div class="wrap">
   <div class="sechead">
-    <div class="eyebrow">Taught by real people</div>
-    <h2>Everyone whose name is on this roadmap</h2>
-    <p>Each card is one object in <code>data/contributors.json</code>. The portrait is generated from the
-    handle, so nobody has to upload a photo to take part — and the LinkedIn link is optional.</p>
+    <div class="eyebrow">Community driven</div>
+    <h2>The people who teach here</h2>
+    <p>Each tutorial on the roadmap is credited to the person who wrote it. Add one and your card
+    goes here too.</p>
   </div>
   <div class="people" id="people"></div>
 </div></section>
 
-<section id="contribute"><div class="wrap">
+<section class="alt" id="contribute"><div class="wrap">
   <div class="sechead">
-    <div class="eyebrow">How the content gets here</div>
-    <h2>Read freely. Sign in only to write.</h2>
-    <p>Every node, every tutorial and every contributor page is public, indexable and linkable with
-    no account — a recruiter or a reviewer following a link sees all of it. An account is needed
-    only for the handful of things that write something down.</p>
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:20px; font-size:13.5px">
-      <div><b style="display:block; margin-bottom:6px">No account</b>
-        <span style="color:var(--muted)">The roadmap and all node content · community tutorials and
-        their authors · contributor profiles · search, filters and deep links · progress kept on
-        this device</span></div>
-      <div><b style="display:block; margin-bottom:6px">Sign in with GitHub</b>
-        <span style="color:var(--muted)">Submitting a tutorial · reporting a dead link · flagging
-        something outdated · progress that follows you between devices · joining a peer
-        cohort</span></div>
-    </div>
+    <div class="eyebrow">Teach it back</div>
+    <h2>Add what helped you</h2>
+    <p>You can read everything here without an account. If an article, video or lab helped you
+    with a checkpoint, add it so the next person finds it too.</p>
   </div>
   <div class="two">
+    <ol class="steps">
+      <li><b>Find the checkpoint</b> on the roadmap that your tutorial belongs to.</li>
+      <li><b>Open a pull request</b> that adds one entry to <code>data/roadmap.json</code>. Each
+          checkpoint panel shows you exactly what to paste.</li>
+      <li><b>A maintainer reviews it.</b> Once it is merged, your name appears on the checkpoint
+          and in the contributors list.</li>
+    </ol>
     <div>
-      <ol class="steps">
-        <li><b>Sign in with GitHub.</b> The authorize screen asks for nothing — the scope is empty,
-            which grants public profile data and no repository access whatsoever.</li>
-        <li><b>Fill in the form</b> on any checkpoint: kind, title, link, minutes. Your handle is not
-            a field, because it comes from the session rather than from anything you can type.</li>
-        <li><b>The Worker validates and commits</b> — appends one object to
-            <code>data/roadmap.json</code> on a new branch, with a
-            <code>Co-authored-by</code> trailer using your GitHub noreply address.</li>
-        <li><b>A maintainer merges.</b> The site rebuilds, your name appears on the checkpoint and in
-            the contributors wall, and the commit counts on your profile.</li>
-      </ol>
-      <div class="note"><b>One rule that gets a PR closed:</b> no exam content. Teach the subject,
-      never the questions.</div>
-      <p style="font-size:13.5px; color:var(--muted); margin-top:18px">
-        Prefer Git? Nothing stops you. The form is a convenience on top of two plain JSON files —
-        a hand-written PR against them is reviewed exactly the same way.</p>
-    </div>
-    <div>
-      <pre><span class="c">// 1. the sign-in redirect — note the empty scope</span>
-<span class="k">GET</span> github.com/login/oauth/authorize
-  ?client_id=<span class="s">$GITHUB_CLIENT_ID</span>
-  &amp;redirect_uri=<span class="s">https://…/api/auth/callback</span>
-  &amp;scope=                <span class="c">// nothing at all</span>
-  &amp;state=<span class="s">$RANDOM</span>         <span class="c">// CSRF, checked on return</span>
-
-<span class="c">// 2. the callback, server side only</span>
-<span class="k">POST</span> github.com/login/oauth/access_token
-  { client_id, <span class="s">client_secret</span>, code, state }
-<span class="c">   // client_secret is a Worker secret and never
-   // reaches a browser. Read login + id, discard the
-   // token, set an httpOnly SameSite=Lax cookie.</span>
-
-<span class="c">// 3. progress, the one write most people want</span>
-<span class="k">PUT</span> /api/progress      <span class="c">// signed in</span>
-Cookie: wtk_session=…
-{ <span class="k">"done"</span>: [<span class="s">"object-model"</span>, <span class="s">"network-policy"</span>] }
-<span class="c">// anonymous? it stays in localStorage, and on first
-// sign-in the site offers to merge rather than
-// silently overwrite either side.</span>
-
-<span class="c">// 4. the submission — no handle in the body</span>
-<span class="k">POST</span> /api/contribute
-Cookie: wtk_session=…
-{ <span class="k">"checkpoint"</span>: <span class="s">"network-policy"</span>,
-  <span class="k">"resource"</span>: { type, title, url, minutes } }
-
-<span class="c">// 5. what the Worker does, in order</span>
-1. <span class="k">session</span>  verify cookie, resolve handle + id
-2. <span class="k">validate</span> https URL, HEAD 200, checkpoint exists,
-            lengths capped, no HTML
-3. <span class="k">limit</span>    max 5 open PRs per handle
-4. <span class="k">read</span>     data/roadmap.json + its blob sha
-5. <span class="k">append</span>   one resource, by = session handle
-6. <span class="k">commit</span>   GitHub App installation token, trailer
-            <span class="s">Co-authored-by: Name &lt;id+login@users.noreply.github.com&gt;</span>
-7. <span class="k">pull</span>     open the PR  <span class="c">// never auto-merge</span></pre>
-      <div class="note" style="margin-top:16px"><b>Why the site still opens the PR, rather than you:</b>
-      having the PR authored by your own account would need write scope on your repositories, and
-      most people are right to decline that for a one-paragraph contribution. The co-author trailer
-      gets the profile credit without the site ever being able to touch your account.</div>
+      <div class="note" style="margin-top:0"><b>One rule:</b> no exam content. The Linux Foundation
+      NDA covers what appears in the exams. Teach the subject, never the questions.</div>
+      <p class="pbtns" style="margin-top:18px">
+        <a class="pbtn" href="https://github.com/Kyle-Law/weteachkubernetes/blob/main/CONTRIBUTING.md">Read the contributing guide</a>
+        <a class="pbtn sec" href="https://github.com/Kyle-Law/weteachkubernetes">View the repo</a></p>
     </div>
   </div>
 </div></section>
 
 <footer><div class="wrap">
-  <p style="margin:0 0 6px">weteachkubernetes.com — the roadmap and every tutorial on it live in
-  <a href="https://github.com/Kyle-Law/weteachkubernetes">a public repo</a>. Contributions welcome.</p>
-  <p style="margin:0">Contributor photos come from each person's GitHub profile, mirrored here so
-  the page loads no third-party images; anyone without one gets a portrait generated from their
-  handle. No exam content: the Linux Foundation NDA covers CKA, CKAD, CKS, KCNA, KCSA and CKNE.</p>
+  <p style="margin:0 0 6px">We Teach Kubernetes is always free and run by the community. The roadmap and every
+  tutorial on it live in <a href="https://github.com/Kyle-Law/weteachkubernetes">a public repo</a>.
+  · <a href="/cohort/">CKNE cohort</a> · <a href="/cks/">CKS mapping</a> ·
+  <a href="https://blog.weteachkubernetes.com">Articles</a></p>
+  <p style="margin:0">No exam content: the Linux Foundation NDA covers CKA, CKAD, CKS, KCNA, KCSA and CKNE.</p>
 </div></footer>
 
 <script type="application/json" id="d-contrib">{
@@ -1546,25 +1515,12 @@ if(!calm) setInterval(()=>{
   }
 },620);
 
-/* ---------- hero stats + ticker ---------- */
+/* ---------- hero stats ---------- */
 document.getElementById('s-people').textContent=C.people.length;
 document.getElementById('s-res').textContent=ALLRES.length;
 const OWN=ALLRES.filter(r=>r.by).length, CURATED=ALLRES.length-OWN;
 document.getElementById('s-cp').textContent=CPS.length;
 document.getElementById('s-hrs').textContent=CPS.reduce((a,c)=>a+c.hours,0);
-const recent=[...ALLRES].sort((a,b)=>b.added.localeCompare(a.added)).slice(0,8);
-let ti=0; const tick=document.getElementById('ticker');
-function spin(){
-  if(!recent.length){
-    tick.innerHTML='<b>'+CPS.length+' checkpoints.</b> &nbsp;·&nbsp; every one of them is '
-      +'open to a better write-up';
-    return;
-  }
-  const r=recent[ti%recent.length];
-  tick.innerHTML='merged '+r.added+' &nbsp;·&nbsp; <b>'+r.title+'</b> &nbsp;·&nbsp; by '
-    +(BY[r.by]?BY[r.by].name:r.by);
-  ti++}
-spin(); if(!calm&&recent.length>1) setInterval(spin,3400);
 
 /* ---------- filter state ---------- */
 const sel=new Set(); let mode='any';
