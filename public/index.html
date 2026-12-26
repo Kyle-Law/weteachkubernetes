@@ -78,6 +78,7 @@ h1,h2,h3{line-height:1.2; margin:0 0 .4em}
 .tile{border-radius:6px; background-size:cover; background-position:center;
   opacity:.5; transition:opacity .5s ease, transform .5s ease, filter .5s ease; filter:saturate(.75)}
 .tile.swap{opacity:0; transform:scale(.9)}
+.tile.photo{opacity:1; filter:none}
 .hero .scrim{position:absolute; inset:0;
   background:radial-gradient(ellipse 80% 65% at 50% 48%, rgba(14,30,56,.93) 0%, rgba(14,30,56,.82) 45%, rgba(14,30,56,.45) 100%)}
 .hero .inner{position:relative; z-index:2; padding:72px 0; text-align:center}
@@ -1492,7 +1493,21 @@ const wall=document.getElementById('wall');
 const seeds=C.people.map(p=>p.handle).concat(Array.from({length:180},(_,i)=>'wtk-learner-'+i));
 function tileCount(){const w=innerWidth,h=Math.min(innerHeight*.78,620);
   return Math.ceil(w/87)*Math.ceil(h/87)+Math.ceil(w/87)}
+/* Real people, shown once each among the drawn portraits. To add one: a square crop of the face,
+   240px, in public/wall/, and its path here. Only with that person's agreement. */
+const PHOTOS=['/wall/1.jpg','/wall/2.jpg'];
 let tiles=[];
+/* Photos go around the edge, clear of the headline: spread along the top row, then down the sides. */
+function placePhotos(){
+  const cols=getComputedStyle(wall).gridTemplateColumns.split(' ').length;
+  const top=[...Array(cols).keys()], sides=[];
+  for(let row=1;row<Math.floor(wall.clientHeight/87);row++) sides.push(row*cols,row*cols+cols-1);
+  const inTop=Math.min(PHOTOS.length,Math.ceil(cols/2));
+  const spots=PHOTOS.map((_,i)=>i<inTop?top[Math.floor((i+.5)*cols/inTop)]:sides[i-inTop]);
+  PHOTOS.forEach((src,i)=>{ const t=tiles[spots[i]]; if(!t) return;
+    t.classList.add('photo'); t.style.opacity=''; t.style.backgroundImage=`url('${src}')` });
+  tiles=tiles.filter(t=>!t.classList.contains('photo'));   // the shuffle below leaves photos alone
+}
 function buildWall(){
   wall.innerHTML=''; tiles=[];
   const n=tileCount();
@@ -1502,6 +1517,7 @@ function buildWall(){
     d.style.opacity=(0.3+Math.random()*0.38).toFixed(2);
     wall.appendChild(d); tiles.push(d);
   }
+  placePhotos();
 }
 buildWall();
 addEventListener('resize',()=>{clearTimeout(window._rz);window._rz=setTimeout(buildWall,250)});
