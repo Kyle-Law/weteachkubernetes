@@ -4,7 +4,7 @@ import { installationToken, gh } from '../../lib/github.js';
 /* A dead-link report becomes an issue, with a name against it. */
 export async function onRequestPost({ request, env }) {
   const s = await getSession(request, env);
-  if (!s) return json({ error: 'sign in first' }, 401);
+  if (!s?.ghid) return json({ error: 'sign in with GitHub first' }, 401);
 
   let body;
   try { body = await request.json(); } catch { return json({ error: 'bad json' }, 400); }

@@ -1,11 +1,8 @@
 # Deploying weteachkubernetes.com
 
-Two phases. **Phase 1 puts the site live and needs no credentials beyond your Cloudflare
-login.** Phase 2 turns on sign-in and one-click contributions, and needs a GitHub App that
-only you can create.
-
-Everything in `public/` is verified working locally. `AUTH_ENABLED` in `public/index.html`
-is `false`, so nothing on the live site points at an endpoint that does not exist yet.
+**Phase 1 puts the site live and needs no credentials beyond your Cloudflare login.** "Signing in"
+turns on GitHub and LinkedIn accounts; each button appears on `/account/` once its secrets are set.
+Phase 2 covers one-click roadmap contributions, which are archived along with the roadmap pages.
 
 ---
 
@@ -82,14 +79,59 @@ hand-written pull requests against `public/data/roadmap.json`.
 
 ---
 
-## Phase 2 - sign-in, synced progress, one-click contributions
+## Signing in
+
+Either provider works without the other. Put the values straight into `wrangler pages secret put`,
+which prompts for them; they never belong in the repo. Deploy again afterwards.
+
+### GitHub
+
+**GitHub -> Settings -> Developer settings -> GitHub Apps -> New GitHub App**, with callback URL
+`https://weteachkubernetes.com/api/auth/callback`, Webhook **Active** unchecked and no permissions.
+Then generate a client secret.
+
+```sh
+npx wrangler pages secret put GITHUB_CLIENT_ID     --project-name=weteachkubernetes
+npx wrangler pages secret put GITHUB_CLIENT_SECRET --project-name=weteachkubernetes
+```
+
+### LinkedIn
+
+1. Create an app at <https://www.linkedin.com/developers/apps>. The form may ask for a LinkedIn Page
+   to link it to. Privacy policy URL: `https://weteachkubernetes.com/privacy/`.
+2. **Products** -> request **Sign In with LinkedIn using OpenID Connect**.
+3. **Auth** -> add the redirect URL `https://weteachkubernetes.com/api/auth/linkedin/callback`.
+
+```sh
+npx wrangler pages secret put LINKEDIN_CLIENT_ID     --project-name=weteachkubernetes
+npx wrangler pages secret put LINKEDIN_CLIENT_SECRET --project-name=weteachkubernetes
+```
+
+LinkedIn also returns a profile photo, which the site discards: LinkedIn's API terms do not clearly
+allow showing it on a public page. Wall photos are uploaded, or copied from GitHub, with consent.
+
+### Photos for the homepage wall
+
+People send a photo from `/account/`. It stays private until you approve it:
+
+```sh
+python3 scripts/wall_photos.py                # list; waiting photos are saved to .wall-review/
+python3 scripts/wall_photos.py approve 1a2b3c4d
+python3 scripts/wall_photos.py remove 1a2b3c4d
+```
+
+Changes show within a few minutes, with no deploy. The token in `.env` needs Workers KV Storage: Edit.
+
+---
+
+## Phase 2 - synced progress, one-click contributions (archived with the roadmap)
 
 ### 1. Put the repo on GitHub
 
 ```sh
 git init -b main
 git add .
-git commit -m "weteachkubernetes.com: roadmap, data and deploy config"
+git commit -m "weteachkubernetes.com"
 gh repo create weteachkubernetes --public --source=. --push
 ```
 
@@ -183,7 +225,7 @@ first attempt. `npm run tail` is where the error will be.
 
 ## The cohort waitlist
 
-`public/cohort/` posts to `functions/api/waitlist.js`, which stores one entry per email address
+The homepage form posts to `functions/api/waitlist.js`, which stores one entry per email address
 in the existing `SESSIONS` KV namespace under the `waitlist:` prefix. Nothing new needs to be
 provisioned: deploy as usual. To read the list:
 
@@ -200,7 +242,6 @@ People who tick "match me" on the form agree to have their name, email and time 
 their group. To see suggested groups:
 
 ```sh
-export CF_ACCOUNT_ID=... CF_API_TOKEN=...     # token needs Workers KV Storage: Read
 python3 scripts/match_cohort.py               # changes nothing
 python3 scripts/match_cohort.py --save        # after you have emailed the introductions
 ```

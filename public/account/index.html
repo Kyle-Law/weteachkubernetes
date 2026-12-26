@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your account · We Teach Kubernetes</title>
+<meta name="description" content="Sign in, and add your photo to the homepage.">
+<link rel="canonical" href="https://weteachkubernetes.com/account/">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+
+<div class="site"><div class="wrap">
+  <a class="logo" href="/">we<span class="k">teach</span>kubernetes</a>
+  <nav><a href="/account/" id="acct" hidden>Sign in</a></nav>
+</div></div>
+
+<main>
+<div class="wrap page">
+  <h1 id="title">Sign in</h1>
+  <p class="err" id="err" role="alert" hidden></p>
+
+  <div class="card" id="out" hidden>
+    <p id="none" hidden>Signing in is not available yet. You do not need it to
+      <a href="/#join">join the waitlist</a>.</p>
+    <div class="signins">
+      <div data-provider="github" hidden>
+        <a class="btn gh" href="/api/auth/start">Sign in with GitHub</a>
+        <p>By signing in, I agree to let We Teach Kubernetes store my GitHub name, username and ID.</p>
+      </div>
+      <div data-provider="linkedin" hidden>
+        <a class="btn li" href="/api/auth/linkedin/start">Sign in with LinkedIn</a>
+        <p>By signing in, I agree to let We Teach Kubernetes store my LinkedIn name and member ID.
+        LinkedIn sends us your profile photo too, but we do not keep it.</p>
+      </div>
+    </div>
+    <p>We cannot post anything for you. You can delete your account here at any time.
+      See <a href="/privacy/">privacy and terms</a>.</p>
+  </div>
+
+  <div id="in" hidden>
+    <div class="card">
+      <h2>Your photo on the homepage</h2>
+      <div id="have" hidden>
+        <img class="mine" id="mine" alt="Your photo">
+        <p id="state"></p>
+        <div class="acts"><button class="btn quiet" id="remove">Remove my photo</button></div>
+      </div>
+      <div id="add">
+        <p>Optional. An organiser checks each photo before it appears.</p>
+        <label>Choose a photo of yourself
+          <input type="file" id="file" accept="image/jpeg,image/png,image/webp"></label>
+        <div class="crop" id="crop" hidden>
+          <canvas id="cv" width="240" height="240" role="img" aria-label="Preview of your cropped photo"></canvas>
+          <div>
+            <label>Zoom <input type="range" id="zoom" min="1" max="4" step="0.01" value="1"></label>
+            <label>Left and right <input type="range" id="px" min="0" max="1" step="0.005" value="0.5"></label>
+            <label>Up and down <input type="range" id="py" min="0" max="1" step="0.005" value="0.5"></label>
+          </div>
+        </div>
+        <label class="chk" style="margin-top:14px"><input type="checkbox" id="ok"> This is a photo of me, and I
+          agree to it being shown publicly on the homepage. I can remove it here at any time.</label>
+        <div class="acts">
+          <button class="btn" id="send" disabled>Send my photo</button>
+          <button class="btn quiet" id="ghphoto" hidden>Use my GitHub photo</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Your account</h2>
+      <p>Deleting your account removes your photo and sign-in details straight away. The waitlist is
+        separate: to leave it, reply to any email from us.</p>
+      <div class="acts"><button class="btn quiet" id="signout">Sign out</button>
+        <button class="btn danger" id="del">Delete my account</button></div>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer><div class="wrap">
+  We Teach Kubernetes is free and run by the community ·
+  <a href="/privacy/">Privacy and terms</a> · <a href="https://github.com/Kyle-Law/weteachkubernetes">GitHub</a>
+</div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const WHY={cancelled:'Sign-in was cancelled.',expired:'That sign-in took too long. Please try again.',
+  failed:'Sign-in did not work. Please try again.',unavailable:'That sign-in is not available yet.'};
+const fail=m=>{ $('err').hidden=!m; $('err').textContent=m||'' };
+fail(WHY[new URLSearchParams(location.search).get('error')]);
+if(location.search) history.replaceState(null,'','/account/');
+
+async function call(method,url,body){
+  if(method!=='GET') fail('');   // keep a sign-in error on screen while the page loads
+  try{
+    const r=await fetch(url,{method,headers:body?{'content-type':'application/json'}:{},body:body&&JSON.stringify(body)});
+    const d=await r.json().catch(()=>({}));
+    if(r.ok) return d;
+    fail(d.error||'Something went wrong. Please try again.');
+  }catch(e){ fail('Could not reach the site. Please try again.') }
+  return null;
+}
+
+let image=null;
+function showPhoto(p){
+  $('have').hidden=!p; $('add').hidden=!!p;
+  if(p){ $('mine').src='/api/wall/'+p.id;
+    $('state').textContent=p.status==='shown'?'Your photo is on the homepage.':'Waiting for an organiser to check it.' }
+  else { image=null; $('file').value=''; $('crop').hidden=true; $('ok').checked=false; ready() }
+}
+const ready=()=>{ $('send').disabled=!(image&&$('ok').checked); $('ghphoto').disabled=!$('ok').checked };
+
+/* The crop happens here, so only the small square is ever sent, without location or camera data. */
+function draw(){
+  const side=Math.min(image.width,image.height)/$('zoom').value, c=$('cv').getContext('2d');
+  c.fillStyle='#fff'; c.fillRect(0,0,240,240);
+  c.drawImage(image,(image.width-side)*$('px').value,(image.height-side)*$('py').value,side,side,0,0,240,240);
+}
+$('file').onchange=async()=>{
+  const f=$('file').files[0]; if(!f) return;
+  fail('');
+  try{ image=await createImageBitmap(f) }catch(e){ image=null; fail('That file could not be opened as a photo. Try a JPEG or PNG.') }
+  $('crop').hidden=!image; $('zoom').value=1; $('px').value=$('py').value=.5;
+  if(image) draw(); ready() };
+['zoom','px','py'].forEach(i=>$(i).oninput=draw);
+$('ok').onchange=ready;
+async function send(btn,body){
+  btn.disabled=true;
+  const d=await call('POST','/api/photo',{consent:true,...body});
+  if(d) showPhoto(d.photo); else ready() }
+$('send').onclick=()=>send($('send'),{image:$('cv').toDataURL('image/jpeg',.85).split(',')[1]});
+$('ghphoto').onclick=()=>send($('ghphoto'),{from:'github'});
+$('remove').onclick=async()=>{ if(await call('DELETE','/api/photo')) showPhoto(null) };
+$('signout').onclick=async()=>{ if(await call('POST','/api/auth/signout')) location.href='/' };
+$('del').onclick=async()=>{ if(confirm('Delete your account and photo? This cannot be undone.')
+  &&await call('DELETE','/api/account')) location.href='/' };
+
+(async()=>{
+  const me=await call('GET','/api/me'); if(!me) return;
+  if(!me.provider){
+    $('out').hidden=false; $('none').hidden=me.providers.length>0;
+    me.providers.forEach(p=>{ document.querySelector(`[data-provider=${p}]`).hidden=false });
+    return }
+  $('title').textContent='Hello, '+me.name.split(' ')[0];
+  $('in').hidden=false; $('ghphoto').hidden=me.provider!=='github';
+  showPhoto(me.photo);
+})();
+</script>
+</body>
+</html>

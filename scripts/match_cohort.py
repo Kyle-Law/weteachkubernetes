@@ -8,36 +8,19 @@ Only people who ticked "match me" are considered. Saved groups live in .matches.
 it holds email addresses). Later runs keep them as they are, add newcomers where there is room,
 and form new groups from everyone else. Nothing is emailed: you send the introductions.
 
-Reads the waitlist through the Cloudflare API, so it needs CF_ACCOUNT_ID and a CF_API_TOKEN with
-"Workers KV Storage: Read". --file reads a JSON array of entries instead.
+Reads the waitlist from Cloudflare with the token in .env (see kv.py). --file reads a JSON array of
+entries instead.
 """
-import argparse, datetime as dt, json, os, pathlib, re, sys, urllib.parse, urllib.request
+import argparse, datetime as dt, json, pathlib, re
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-STATE = ROOT / '.matches.json'
+import kv
+
+STATE = kv.ROOT / '.matches.json'
 EXAMS = ('CKNE', 'CKIE')
 
 
 def fetch_waitlist():
-    account, token = os.environ.get('CF_ACCOUNT_ID'), os.environ.get('CF_API_TOKEN')
-    if not account or not token:
-        sys.exit('Set CF_ACCOUNT_ID and CF_API_TOKEN, or pass --file.')
-    namespace = re.search(r'^id = "(\w+)"', (ROOT / 'wrangler.toml').read_text(), re.M).group(1)
-    base = f'https://api.cloudflare.com/client/v4/accounts/{account}/storage/kv/namespaces/{namespace}'
-
-    def get(path):
-        req = urllib.request.Request(base + path, headers={'Authorization': f'Bearer {token}'})
-        with urllib.request.urlopen(req, timeout=30) as r:
-            return json.load(r)
-
-    keys, cursor = [], ''
-    while True:
-        page = get('/keys?' + urllib.parse.urlencode({'prefix': 'waitlist:', 'cursor': cursor}))
-        keys += [k['name'] for k in page['result']]
-        cursor = (page.get('result_info') or {}).get('cursor')
-        if not cursor:
-            break
-    return [get('/values/' + urllib.parse.quote(k, safe='')) for k in keys]
+    return [json.loads(kv.get(k['name'])) for k in kv.keys('waitlist:')]
 
 
 def utc_offset(tz):

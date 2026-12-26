@@ -9,7 +9,7 @@ import html, json, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CUR = json.loads((ROOT / 'public/data/cks-curriculum.json').read_text())
 ROAD = json.loads((ROOT / 'public/data/roadmap.json').read_text())
-OUT = ROOT / 'public/cks/index.html'
+OUT = ROOT / 'archive/cks/index.html'
 
 CP, STAGE = {}, {}
 for st in ROAD['stages']:

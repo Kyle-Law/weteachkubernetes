@@ -10,7 +10,7 @@ const clean = (s, max) => String(s ?? '').replace(/[\u0000-\u001f<>]/g, '').trim
 
 export async function onRequestPost({ request, env }) {
   const s = await getSession(request, env);
-  if (!s) return json({ error: 'sign in first' }, 401);
+  if (!s?.ghid) return json({ error: 'sign in with GitHub first' }, 401);
 
   let body;
   try { body = await request.json(); } catch { return json({ error: 'bad json' }, 400); }

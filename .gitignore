@@ -12,3 +12,6 @@ mockups/
 
 # introduced study groups: email addresses, from scripts/match_cohort.py
 .matches.json
+
+# photos waiting for review, from scripts/wall_photos.py
+.wall-review/
