@@ -41,13 +41,13 @@ h1,h2,h3{line-height:1.2; margin:0 0 .4em}
 .site .logo{font-weight:700; font-size:15px; text-decoration:none; color:var(--ink);
   letter-spacing:-.01em}
 .site .logo .k{color:var(--brand)}
-.site .nav{display:flex; gap:16px; font-size:13.5px; margin-left:8px}
+.site .nav{display:flex; gap:16px; font-size:13.5px; margin-left:8px; white-space:nowrap}
 .site .nav a{color:var(--muted); text-decoration:none}
 .site .nav a:hover{color:var(--brand)}
 .site .spacer{flex:1}
 .sess{display:flex; align-items:center; gap:10px}
 .sess .signin{background:#1F2328; color:#fff; border:0; border-radius:8px; padding:8px 13px;
-  font-size:13px; font-weight:600; cursor:pointer}
+  font-size:13px; font-weight:600; cursor:pointer; white-space:nowrap}
 .sess .signin:hover{background:#32383F}
 .sess .why{font-size:11.5px; color:var(--faint); max-width:19ch; line-height:1.35}
 .sess .av{width:30px; height:30px; border-radius:99px; background-size:cover; flex:none}
@@ -58,7 +58,12 @@ h1,h2,h3{line-height:1.2; margin:0 0 .4em}
 .sess .prog{font-family:var(--mono); font-size:11px; background:var(--ok-l); color:var(--ok);
   border-radius:99px; padding:3px 9px; white-space:nowrap}
 .sess .prog.local{background:var(--bg-2); color:var(--faint)}
-@media(max-width:720px){.site .nav,.sess .why{display:none}}
+@media(max-width:760px){.site .nav,.sess .why{display:none}}
+/* The button has to fit whole, so the progress count gives way: on phones, and on tablets
+   where the menu takes the room. */
+@media(max-width:560px),(min-width:761px) and (max-width:940px){.sess .prog.local{display:none}}
+@media(max-width:560px){.site .wrap{gap:8px}}
+@media(max-width:370px){.sess .signin .wide{display:none}}
 
 /* ---------- the merge prompt after signing in ---------- */
 .merge{background:var(--brand-l); border-bottom:1px solid var(--line); font-size:13px;
@@ -1831,7 +1836,7 @@ function drawSession(){
   const el=document.getElementById('sess'); if(!el) return;
   if(!AUTH_ENABLED){
     el.innerHTML=`<span class="prog local">${done.size} done · this device</span>
-      <a class="signin" href="${REPO}" style="text-decoration:none">Contribute on GitHub</a>`;
+      <a class="signin" href="${REPO}" style="text-decoration:none">Contribute<span class="wide"> on GitHub</span></a>`;
     return;
   }
   if(!session){
